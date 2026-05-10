@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Para una Mamá Especial - Día de la Madre</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #2b1a2e 0%, #3d2a3f 50%, #5e3a5e 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Poppins', 'Quicksand', system-ui, -apple-system, cursive;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        /* === FONDO ANIMADO CON PÉTALOS Y LUCES === */
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .petal {
+            position: absolute;
+            top: -10%;
+            color: rgba(255, 200, 220, 0.7);
+            font-size: 20px;
+            user-select: none;
+            animation: fall linear infinite;
+            text-shadow: 0 0 5px rgba(255, 100, 150, 0.5);
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .light {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: radial-gradient(circle, rgba(255, 200, 150, 0.8), rgba(255, 100, 150, 0));
+            border-radius: 50%;
+            animation: glow 3s infinite ease-in-out;
+        }
+
+        @keyframes glow {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(2); }
+        }
+
+        /* Corazones flotantes extra */
+        .floating-heart {
+            position: absolute;
+            font-size: 18px;
+            animation: floatHeart 8s infinite ease-in-out;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        @keyframes floatHeart {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.6; }
+            80% { opacity: 0.6; }
+            100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Contenedor principal */
+        .container {
+            width: 100%;
+            max-width: 550px;
+            margin: 40px auto;
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* TARJETA PRINCIPAL ELEGANTE */
+        .card-wrapper {
+            perspective: 1200px;
+            width: 100%;
+        }
+
+        .card {
+            background: rgba(255, 248, 245, 0.96);
+            backdrop-filter: blur(2px);
+            border-radius: 60px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 215, 190, 0.5), 0 0 20px rgba(255, 180, 160, 0.3);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 40px 70px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Frontal de la tarjeta (con sobre decorado) */
+        .card-front {
+            padding: 55px 30px 65px;
+            text-align: center;
+            background: linear-gradient(145deg, #fffaf7 0%, #fff0e8 100%);
+            border-radius: 60px;
+            transition: all 0.5s ease;
+        }
+
+        /* Interior del mensaje */
+        .card-inside {
+            padding: 45px 30px 55px;
+            text-align: center;
+            background: linear-gradient(135deg, #fff6f0 0%, #ffede3 100%);
+            border-radius: 60px;
+            display: none;
+            animation: fadeSlideScale 0.6s ease forwards;
+        }
+
+        @keyframes fadeSlideScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.96) translateY(15px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .card.open .card-front {
+            display: none;
+        }
+
+        .card.open .card-inside {
+            display: block;
+        }
+
+        /* Estilo frontal elegante */
+        .envelope-icon {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: vibrato 0.8s infinite alternate;
+            filter: drop-shadow(0 5px 8px rgba(0,0,0,0.1));
+        }
+
+        @keyframes vibrato {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-6px); }
+        }
+
+        .card-front h2 {
+            font-size: 2rem;
+            color: #b34462;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: -0.3px;
+        }
+
+        .card-front p {
+            font-size: 1.1rem;
+            color: #b36b5e;
+            margin-bottom: 35px;
+            font-weight: 500;
+        }
+
+        .tap-decoration {
+            background: rgba(255, 210, 190, 0.6);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border-radius: 50px;
+            color: #a53f56;
+            font-weight: 600;
+            font-size: 0.95rem;
+            backdrop-filter: blur(4px);
+            transition: all 0.2s;
+        }
+
+        /* Mensaje emotivo y personalizable */
+        .greeting-name {
+            font-size: 1.6rem;
+            color: #c94f6b;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .card-inside h3 {
+            font-size: 2.2rem;
+            color: #d45c7a;
+            margin: 20px 0 15px;
+            font-weight: 700;
+        }
+
+        .message-text {
+            font-size: 1.15rem;
+            line-height: 1.55;
+            color: #4a2c24;
+            margin: 20px 0;
+            background: rgba(255, 240, 230, 0.7);
+            padding: 22px 20px;
+            border-radius: 50px;
+            font-weight: 500;
+            text-align: center;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 8px 15px rgba(0,0,0,0.05);
+        }
+
+        .signature {
+            font-size: 1rem;
+            color: #b85c48;
+            font-style: italic;
+            border-top: 2px dotted #f5c5b0;
+            display: inline-block;
+            padding-top: 15px;
+            margin-top: 10px;
+        }
+
+        .flower-small {
+            font-size: 2rem;
+            margin: 10px 0;
+        }
+
+        /* ROSAS INFERIOR DECORATIVAS (más elegantes) */
+        .rosas-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding: 10px 15px 25px;
+            pointer-events: none;
+            z-index: 20;
+            background: linear-gradient(to top, rgba(60, 35, 55, 0.4), transparent);
+        }
+
+        .rosa-item {
+            font-size: 2.2rem;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.2));
+            animation: swayRose 2.5s infinite ease-in-out;
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+
+        .rosa-item:nth-child(odd) { animation-delay: 0s; animation-duration: 2.8s; }
+        .rosa-item:nth-child(even) { animation-delay: 0.6s; animation-duration: 2.2s; }
+        .rosa-item:nth-child(3n) { animation-delay: 0.2s; font-size: 2.6rem; }
+        .rosa-item:nth-child(5n+2) { font-size: 2rem; }
+
+        @keyframes swayRose {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* Adaptación móvil */
+        @media (max-width: 600px) {
+            .card-front, .card-inside {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+            .card-front h2 {
+                font-size: 1.7rem;
+            }
+            .message-text {
+                font-size: 1rem;
+                padding: 18px;
+            }
+            .greeting-name {
+                font-size: 1.3rem;
+            }
+            .card-inside h3 {
+                font-size: 1.8rem;
+            }
+            .rosas-footer {
+                gap: 12px;
+                padding-bottom: 18px;
+            }
+            .rosa-item {
+                font-size: 1.8rem;
+            }
+            .rosa-item:nth-child(3n) { font-size: 2rem; }
+        }
+
+        @media (max-width: 450px) {
+            .tap-decoration {
+                font-size: 0.85rem;
+                padding: 8px 18px;
+            }
+        }
+
+        /* Efecto de clic */
+        .card:active {
+            transform: scale(0.98);
+            transition: 0.05s;
+        }
+    </style>
+</head>
+<body>
+
+<!-- FONDO ANIMADO: PÉTALOS + LUCES + CORAZONES -->
+<div class="background-animation" id="bgAnimation"></div>
+
+<div class="container">
+    <div class="card-wrapper">
+        <div class="card" id="specialCard">
+            <div class="card-front">
+                <div class="envelope-icon">💌🌹✨</div>
+                <h2>Para la mamá de una persona muy especial</h2>
+                <p>con mucho cariño...</p>
+                <div class="tap-decoration">
+                    <span>🌸</span> Toca para revelar el mensaje <span>🌸</span>
+                </div>
+            </div>
+
+            <div class="card-inside">
+                <div class="flower-small">🌷🌺🌷</div>
+                <div class="greeting-name">✨  Feliz dia Mamita Cleotilde Ticona ✨</div>
+                <h3>¡Feliz Día de la Madre!</h3>
+                <div class="message-text">
+                    💖 <strong>Eres ese ángel que ilumina los días,<br>
+                    la fortaleza que inspira amor incondicional.</strong> 💖<br><br>
+                    Hoy celebramos tu dulzura, tu ternura y esa magia única que solo una mamá puede dar.<br>
+                    Gracias por regalar al mundo tu calidez y por ser ejemplo de bondad.<br><br>
+                    Que este día esté lleno de abrazos, flores y toda la felicidad que mereces.<br>
+                    🌹🌹🌹
+                </div>
+                <div class="signature">Con admiración y cariño, con todo el corazón ❤️</div>
+                <div class="flower-small" style="margin-top:18px;">🌼🌻🌼</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="rosas-footer">
+    <span class="rosa-item">🌹</span>
+    <span class="rosa-item">🥀</span>
+    <span class="rosa-item">🌺</span>
+    <span class="rosa-item">🌷</span>
+    <span class="rosa-item">🌸</span>
+    <span class="rosa-item">🌼</span>
+    <span class="rosa-item">🌹</span>
+</div>
+
+<script>
+    // Generar fondo animado: pétalos, luces suaves y corazones
+    function createFallingElements() {
+        const bgContainer = document.getElementById('bgAnimation');
+        
+        // Crear pétalos (flores)
+        const petalCount = window.innerWidth < 700 ? 25 : 45;
+        for (let i = 0; i < petalCount; i++) {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            const flowers = ['🌸', '🌼', '🌺', '🌸', '🌷', '🍂', '🌸', '💮'];
+            petal.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.animationDuration = 6 + Math.random() * 10 + 's';
+            petal.style.animationDelay = Math.random() * 15 + 's';
+            petal.style.fontSize = 15 + Math.random() * 18 + 'px';
+            petal.style.opacity = 0.4 + Math.random() * 0.5;
+            bgContainer.appendChild(petal);
+        }
+
+        // Luces titilantes (estrellitas)
+        const lightCount = window.innerWidth < 700 ? 40 : 70;
+        for (let i = 0; i < lightCount; i++) {
+            const light = document.createElement('div');
+            light.classList.add('light');
+            light.style.left = Math.random() * 100 + '%';
+            light.style.top = Math.random() * 100 + '%';
+            light.style.animationDelay = Math.random() * 4 + 's';
+            light.style.animationDuration = 2 + Math.random() * 3 + 's';
+            light.style.width = 2 + Math.random() * 6 + 'px';
+            light.style.height = light.style.width;
+            bgContainer.appendChild(light);
+        }
+
+        // Corazones que flotan desde abajo
+        const heartCount = 18;
+        for (let i = 0; i < heartCount; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = ['❤️', '💖', '💗', '💓', '💕', '💞'][Math.floor(Math.random() * 6)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.bottom = '0%';
+            heart.style.animationDuration = 6 + Math.random() * 9 + 's';
+            heart.style.animationDelay = Math.random() * 12 + 's';
+            heart.style.fontSize = 14 + Math.random() * 20 + 'px';
+            heart.style.opacity = 0.3 + Math.random() * 0.5;
+            bgContainer.appendChild(heart);
+        }
+    }
+
+    // Llamar a la función de fondo
+    createFallingElements();
+
+    // Lógica Interactiva de la Tarjeta - Abrir con clic y suave animación
+    const card = document.getElementById('specialCard');
+    let isOpened = false;
+
+    function openCard() {
+        if (!isOpened) {
+            card.classList.add('open');
+            isOpened = true;
+            card.style.cursor = 'default';
+        }
+    }
+
+    card.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openCard();
+    });
+
+    // Accesibilidad: teclado
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-label', 'Tarjeta especial del Día de la Madre, presiona Enter para abrir el mensaje');
+    card.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openCard();
+        }
+    });
+
+    // Animación de entrada para la tarjeta
+    window.addEventListener('load', () => {
+        card.style.opacity = '0';
+        card.style.transform = 'scale(0.96)';
+        setTimeout(() => {
+            card.style.transition = 'opacity 0.6s ease, transform 0.5s ease';
+            card.style.opacity = '1';
+            card.style.transform = 'scale(1)';
+        }, 100);
+    });
+</script>
+</body>
+</html>
